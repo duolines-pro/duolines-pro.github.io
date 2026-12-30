@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DuoLines: Help</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 60px}h1{font-size:28px;line-height:1.2}h2{font-size:19px;margin:30px 0 8px}nav{display:flex;flex-wrap:wrap;gap:14px}pre{border:1px solid #8886;border-radius:8px;padding:12px;overflow:auto;font-size:13px}</style></head><body>
+<nav><a href="#en" hreflang="en">English</a><a href="#ru" hreflang="ru">Русский</a><a href="#ro" hreflang="ro">Română</a><a href="#es" hreflang="es">Español</a><a href="#fr" hreflang="fr">Français</a><a href="#de" hreflang="de">Deutsch</a><a href="#zh" hreflang="zh">简体中文</a></nav>
+<section id="en" lang="en">
+<h1>DuoLines: Help</h1>
+<h2>Quick start</h2>
+<ol>
+<li>Open an article or any other page and click the DuoLines icon in the browser toolbar.</li>
+<li>Choose the language in the <b>Into</b> field.</li>
+<li>Click <b>Translate this page</b>. The translation appears under the original text as you scroll.</li>
+</ol>
+<p>To see the icon all the time, click the puzzle icon in the toolbar and pin DuoLines.</p>
+<h2>Translate selected text</h2>
+<p>Select text, right-click and choose <b>Translate the selected text</b>. In the panel you can switch between sentences, phrases and word by word, listen, copy both languages into Word or Notion, or open the text in the reader. Click a word to translate and save it.</p>
+<p>To get an icon next to any selected text, turn on <b>Icon next to selected text</b> in the DuoLines window.</p>
+<h2>Read books and articles</h2>
+<p>The reader opens EPUB, TXT, HTML and Markdown files, pasted text and web pages (<b>Open in the reader</b>). Click <b>Translate as I read</b> or <b>Translate the whole text</b>.</p>
+<ul>
+<li><b>Lines:</b> the translation is under each sentence.</li>
+<li><b>Columns:</b> the original on the left, the translation on the right.</li>
+<li><b>Words:</b> every word has its meaning below it.</li>
+<li>Each of the two lines has its own speaker; a click on the translation reads it too. The pencil next to a translation corrects it. <b>Save as</b> makes a bilingual e-book, a page to print or a table.</li>
+<li><b>Subtitles:</b> files with subtitles open as an ordinary text. Numbers and times are removed, so only sentences are translated and read aloud.</li>
+</ul>
+<p>PDF and copy-protected books cannot be opened.</p>
+<h2>Learn a language</h2>
+<p>Open <b>Learning</b> and choose the language you learn and the one you speak.</p>
+<ul>
+<li><b>First steps:</b> a ready course for English, Russian, Romanian, Spanish, French, German and Chinese. For other languages your translation service prepares it.</li>
+<li><b>Not a beginner?</b> <b>Check my level</b> asks up to 16 questions and skips the lessons you do not need. <b>Skip</b> next to a lesson passes over one lesson.</li>
+<li><b>Your own text as a course:</b> choose a book or an article under <b>Course</b>. Every passage becomes a lesson: new words, exercises, and then you read it yourself.</li>
+<li><b>Review:</b> a word comes back just before you would forget it. The number on the DuoLines icon shows how many are waiting.</li>
+<li><b>Practice:</b> cards, by ear, writing, aloud, pairs on time, hands-free and difficult words.</li>
+<li><b>Dictation:</b> DuoLines reads short sentences from your texts, you write them down, and mistakes are underlined.</li>
+<li><b>Words from your reading:</b> click a word and press the star. Words you are learning are underlined in the reader and on pages you translate.</li>
+</ul>
+<p>In a lesson the number keys choose an answer, Enter goes on and Space repeats the sound. Everything is kept only in this browser: use <b>Save a copy</b> in <b>Learning settings</b> before you remove the extension.</p>
+<h2>Which translation service to choose</h2>
+<ul>
+<li><b>Built into Chrome:</b> the most private, but does not start on every computer. Needs desktop Chrome 138 or newer.</li>
+<li><b>Personal API key (Google, free):</b> all languages and your own daily limit. Best for long texts and rare languages.</li>
+<li><b>Free online:</b> nothing to set up. Google Translate, the DuoLines scripts and MyMemory replace each other if one of them does not answer.</li>
+<li><b>Google Cloud, DeepL:</b> if you already have a key there.</li>
+</ul>
+<h2>See what DuoLines does</h2>
+<p>The line at the bottom of the DuoLines pages shows the last request: which service translated or read the text, how much was sent and how long it took. <b>Journal</b> opens the whole list and <b>Check all services</b>. Texts, page addresses and keys are not written down, and the journal is erased when you close the browser.</p>
+<h2>How to create a personal API key</h2>
+<ol>
+<li>Open script.google.com and click New project.</li>
+<li>Delete everything in the editor, paste this code and save (Ctrl+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Click Deploy, New deployment, and choose the type Web app.</li>
+<li>Set Execute as: Me, Who has access: Anyone. Click Deploy and allow access.</li>
+<li>Copy the Web app URL that ends in /exec. This is your personal key, paste it here.</li>
+</ol>
+<p>Google may say the app is not verified. It is your own code: click Advanced and continue. Do not share the key, anyone who has it can use up your limit.</p>
+<h2>Keyboard</h2>
+<p>Alt+T translates the page or brings the original back, Alt+S translates the selected text. You can change the keys at chrome://extensions/shortcuts.</p>
+<h2>If something goes wrong</h2>
+<ul>
+<li><b>Nothing happens on the page:</b> Chrome does not let extensions work on its own pages, in the Web Store and in PDF files.</li>
+<li><b>No sound:</b> many Linux systems and some browsers have no voices. Choose <b>Google online voice</b> in the reader, or allow it when DuoLines asks.</li>
+<li><b>The translation takes long:</b> a moving line shows that DuoLines is working. If a service does not answer, the next one is tried. Open <b>Journal</b> to see which one answers.</li>
+<li><b>You changed the settings:</b> open pages follow at once. If DuoLines cannot work on a page, it offers to reload it.</li>
+<li><b>Some text is missing:</b> choose <b>Whole page</b> instead of <b>Main text</b>.</li>
+<li><b>The page looks broken:</b> click <b>Show the original page</b> and choose <b>Under paragraphs</b>.</li>
+<li><b>The limit is used up:</b> continue tomorrow or choose another service.</li>
+<li><b>The personal key fails:</b> check that access is set to <b>Anyone</b> and that the key ends in /exec.</li>
+</ul>
+</section>
+<section id="ru" lang="ru" hidden>
+<h1>DuoLines: Помощь</h1>
+<h2>Быстрый старт</h2>
+<ol>
+<li>Откройте статью или любую другую страницу и нажмите значок DuoLines на панели браузера.</li>
+<li>Выберите язык в поле <b>На язык</b>.</li>
+<li>Нажмите <b>Перевести страницу</b>. Перевод появляется под оригиналом по мере прокрутки.</li>
+</ol>
+<p>Чтобы значок был всегда на виду, нажмите на кусочек пазла на панели и закрепите DuoLines.</p>
+<h2>Перевести выделенный текст</h2>
+<p>Выделите текст, нажмите правую кнопку мыши и выберите <b>Перевести выделенный текст</b>. В окне можно переключаться между предложениями, фразами и переводом по словам, слушать, копировать оба языка в Word или Notion и открыть текст в читалке. Нажмите на слово, чтобы перевести и сохранить его.</p>
+<p>Чтобы рядом с любым выделенным текстом появлялась иконка, включите <b>Иконка рядом с выделенным текстом</b> в окне DuoLines.</p>
+<h2>Читать книги и статьи</h2>
+<p>Читалка открывает файлы EPUB, TXT, HTML и Markdown, вставленный текст и страницы сайтов (<b>Открыть в читалке</b>). Нажмите <b>Переводить по мере чтения</b> или <b>Перевести весь текст</b>.</p>
+<ul>
+<li><b>Строки:</b> перевод под каждым предложением.</li>
+<li><b>Колонки:</b> слева оригинал, справа перевод.</li>
+<li><b>Слова:</b> под каждым словом его значение.</li>
+<li>У каждой из двух строк свой динамик; нажатие на перевод тоже читает его вслух. Карандаш рядом с переводом позволяет поправить его. <b>Сохранить как</b> делает двуязычную книгу, страницу для печати или таблицу.</li>
+<li><b>Субтитры:</b> файлы субтитров открываются как обычный текст. Номера и время убираются, поэтому переводятся и читаются вслух только фразы.</li>
+</ul>
+<p>PDF и книги с защитой от копирования открыть нельзя.</p>
+<h2>Учить язык</h2>
+<p>Откройте <b>Учёбу</b> и выберите язык, который учите, и свой язык.</p>
+<ul>
+<li><b>Первые шаги:</b> готовый курс английского, русского, румынского, испанского, французского, немецкого и китайского. Для других языков его подготовит ваш сервис перевода.</li>
+<li><b>Уже что-то знаете?</b> <b>Проверить уровень</b> задаёт до 16 вопросов и пропускает ненужные уроки. Кнопка <b>Пропустить</b> рядом с уроком пропускает один урок.</li>
+<li><b>Свой текст как курс:</b> выберите книгу или статью в поле <b>Курс</b>. Каждый отрывок становится уроком: новые слова, упражнения, а потом вы читаете его сами.</li>
+<li><b>Повторение:</b> слово возвращается перед тем, как вы бы его забыли. Число на значке DuoLines показывает, сколько слов ждёт.</li>
+<li><b>Тренировки:</b> карточки, на слух, письмо, вслух, пары на время, без рук и трудные слова.</li>
+<li><b>Диктант:</b> DuoLines читает короткие предложения из ваших текстов, вы их записываете, ошибки подчёркиваются.</li>
+<li><b>Слова из прочитанного:</b> нажмите на слово, а затем на звёздочку. Слова, которые вы учите, подчёркнуты в читалке и на страницах, которые вы переводите.</li>
+</ul>
+<p>В уроке цифры выбирают ответ, Enter ведёт дальше, пробел повторяет звук. Всё хранится только в этом браузере: прежде чем удалять расширение, нажмите <b>Сохранить копию</b> в <b>Настройках учёбы</b>.</p>
+<h2>Какой сервис перевода выбрать</h2>
+<ul>
+<li><b>Встроенный в Chrome:</b> самый приватный, но запускается не на каждом компьютере. Нужен Chrome 138 или новее на компьютере.</li>
+<li><b>Персональный API-ключ (Google, бесплатно):</b> все языки и свой дневной лимит. Лучше всего для длинных текстов и редких языков.</li>
+<li><b>Бесплатный онлайн:</b> настраивать нечего. Google Translate, скрипты DuoLines и MyMemory заменяют друг друга, если кто-то не отвечает.</li>
+<li><b>Google Cloud, DeepL:</b> если у вас уже есть там ключ.</li>
+</ul>
+<h2>Что делает DuoLines</h2>
+<p>Строка внизу страниц DuoLines показывает последний запрос: какой сервис перевёл или прочитал текст, сколько отправлено и сколько это заняло. <b>Журнал</b> открывает весь список и кнопку <b>Проверить все сервисы</b>. Тексты, адреса страниц и ключи не записываются, а сам журнал стирается, когда вы закрываете браузер.</p>
+<h2>Как создать персональный API-ключ</h2>
+<ol>
+<li>Откройте script.google.com и нажмите New project (Новый проект).</li>
+<li>Удалите всё в редакторе, вставьте этот код и сохраните (Ctrl+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Нажмите Deploy → New deployment (Начать развёртывание → Новое) и выберите тип Web app (Веб-приложение).</li>
+<li>Укажите Execute as: Me (от моего имени), Who has access: Anyone (все). Нажмите Deploy и разрешите доступ.</li>
+<li>Скопируйте Web app URL, который заканчивается на /exec. Это и есть ваш персональный ключ, вставьте его сюда.</li>
+</ol>
+<p>Google может написать, что приложение не проверено. Это ваш собственный код: нажмите «Дополнительные настройки» и продолжите. Не делитесь ключом: с ним любой сможет тратить ваш лимит.</p>
+<h2>Клавиши</h2>
+<p>Alt+T переводит страницу или возвращает оригинал, Alt+S переводит выделенный текст. Изменить клавиши можно на странице chrome://extensions/shortcuts.</p>
+<h2>Если что-то не так</h2>
+<ul>
+<li><b>На странице ничего не происходит:</b> Chrome не разрешает расширениям работать на своих страницах, в Интернет-магазине и в файлах PDF.</li>
+<li><b>Нет звука:</b> во многих системах Linux и в некоторых браузерах голосов нет. Выберите в читалке <b>Онлайн-голос Google</b> или разрешите его, когда DuoLines спросит.</li>
+<li><b>Перевод идёт долго:</b> движущаяся полоска показывает, что DuoLines работает. Если сервис не отвечает, запрос уходит в следующий. Какой из них отвечает, видно в <b>Журнале</b>.</li>
+<li><b>Вы изменили настройки:</b> открытые страницы меняются сразу. Если на странице DuoLines работать не может, он предложит её обновить.</li>
+<li><b>Переведено не всё:</b> выберите <b>Всю страницу</b> вместо <b>Основной текст</b>.</li>
+<li><b>Страница выглядит сломанной:</b> нажмите <b>Показать исходную страницу</b> и выберите <b>Под абзацами</b>.</li>
+<li><b>Лимит исчерпан:</b> продолжите завтра или выберите другой сервис.</li>
+<li><b>Персональный ключ не работает:</b> проверьте, что доступ открыт для <b>Anyone (все)</b> и ключ заканчивается на /exec.</li>
+</ul>
+</section>
+<section id="ro" lang="ro" hidden>
+<h1>DuoLines: Ajutor</h1>
+<h2>Pornire rapidă</h2>
+<ol>
+<li>Deschide un articol sau orice altă pagină și apasă pictograma DuoLines din bara browserului.</li>
+<li>Alege limba în câmpul <b>În</b>.</li>
+<li>Apasă <b>Tradu această pagină</b>. Traducerea apare sub textul original pe măsură ce derulezi.</li>
+</ol>
+<p>Ca să vezi mereu pictograma, apasă pe piesa de puzzle din bară și fixează DuoLines.</p>
+<h2>Tradu textul selectat</h2>
+<p>Selectează un text, apasă clic dreapta și alege <b>Tradu textul selectat</b>. În panou poți comuta între propoziții, expresii și cuvânt cu cuvânt, poți asculta, copia ambele limbi în Word sau Notion ori deschide textul în cititor. Apasă pe un cuvânt ca să-l traduci și să-l salvezi.</p>
+<p>Pentru o pictogramă lângă orice text selectat, activează <b>Pictogramă lângă textul selectat</b> în fereastra DuoLines.</p>
+<h2>Citește cărți și articole</h2>
+<p>Cititorul deschide fișiere EPUB, TXT, HTML și Markdown, text lipit și pagini web (<b>Deschide în cititor</b>). Apasă <b>Tradu pe măsură ce citesc</b> sau <b>Tradu tot textul</b>.</p>
+<ul>
+<li><b>Rânduri:</b> traducerea este sub fiecare propoziție.</li>
+<li><b>Coloane:</b> originalul în stânga, traducerea în dreapta.</li>
+<li><b>Cuvinte:</b> fiecare cuvânt are sensul dedesubt.</li>
+<li>Fiecare dintre cele două rânduri are propriul difuzor; și un clic pe traducere o citește cu voce tare. Creionul de lângă traducere o corectează. <b>Salvează ca</b> creează o carte bilingvă, o pagină pentru tipărire sau un tabel.</li>
+<li><b>Subtitrări:</b> fișierele cu subtitrări se deschid ca un text obișnuit. Numerele și timpii se elimină, așa că se traduc și se citesc doar frazele.</li>
+</ul>
+<p>Fișierele PDF și cărțile protejate la copiere nu pot fi deschise.</p>
+<h2>Învață o limbă</h2>
+<p>Deschide <b>Învățare</b> și alege limba pe care o înveți și limba ta.</p>
+<ul>
+<li><b>Primii pași:</b> un curs gata făcut pentru engleză, rusă, română, spaniolă, franceză, germană și chineză. Pentru alte limbi îl pregătește serviciul tău de traducere.</li>
+<li><b>Știi deja câte ceva?</b> <b>Verifică nivelul</b> pune până la 16 întrebări și sare peste lecțiile de care nu ai nevoie. <b>Sari peste</b> de lângă o lecție trece peste ea.</li>
+<li><b>Textul tău ca un curs:</b> alege o carte sau un articol la <b>Curs</b>. Fiecare fragment devine o lecție: cuvinte noi, exerciții, apoi îl citești singur.</li>
+<li><b>Repetiție:</b> cuvântul revine chiar înainte să-l uiți. Numărul de pe pictograma DuoLines arată câte cuvinte așteaptă.</li>
+<li><b>Antrenament:</b> cartonașe, după auz, scriere, cu voce tare, perechi contra timp, fără mâini și cuvinte dificile.</li>
+<li><b>Dictare:</b> DuoLines citește propoziții scurte din textele tale, tu le scrii, iar greșelile sunt subliniate.</li>
+<li><b>Cuvinte din lectură:</b> apasă pe un cuvânt, apoi pe steluță. Cuvintele pe care le înveți sunt subliniate în cititor și pe paginile pe care le traduci.</li>
+</ul>
+<p>În lecție, cifrele aleg răspunsul, Enter continuă, iar spațiul repetă sunetul. Totul se păstrează doar în acest browser: înainte de a elimina extensia, apasă <b>Salvează o copie</b> în <b>Setări de învățare</b>.</p>
+<h2>Ce serviciu de traducere să alegi</h2>
+<ul>
+<li><b>Integrat în Chrome:</b> cel mai privat, dar nu pornește pe orice computer. Necesită Chrome 138 sau mai nou pe computer.</li>
+<li><b>Cheie API personală (Google, gratuit):</b> toate limbile și propria limită zilnică. Cea mai bună pentru texte lungi și limbi rare.</li>
+<li><b>Gratuit online:</b> nimic de configurat. Google Translate, scripturile DuoLines și MyMemory se înlocuiesc între ele dacă unul nu răspunde.</li>
+<li><b>Google Cloud, DeepL:</b> dacă ai deja o cheie acolo.</li>
+</ul>
+<h2>Vezi ce face DuoLines</h2>
+<p>Linia din josul paginilor DuoLines arată ultima cerere: ce serviciu a tradus sau a citit textul, cât s-a trimis și cât a durat. <b>Jurnal</b> deschide toată lista și <b>Verifică toate serviciile</b>. Textele, adresele paginilor și cheile nu se notează, iar jurnalul se șterge când închizi browserul.</p>
+<h2>Cum creezi o cheie API personală</h2>
+<ol>
+<li>Deschide script.google.com și apasă New project (Proiect nou).</li>
+<li>Șterge tot din editor, lipește acest cod și salvează (Ctrl+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Apasă Deploy, New deployment și alege tipul Web app.</li>
+<li>Setează Execute as: Me, Who has access: Anyone. Apasă Deploy și permite accesul.</li>
+<li>Copiază adresa Web app care se termină cu /exec. Aceasta este cheia ta personală, lipește-o aici.</li>
+</ol>
+<p>Google poate spune că aplicația nu este verificată. Este propriul tău cod: apasă Advanced (Avansat) și continuă. Nu da cheia altora: oricine o are îți poate consuma limita.</p>
+<h2>Tastatură</h2>
+<p>Alt+T traduce pagina sau readuce originalul, Alt+S traduce textul selectat. Poți schimba tastele la chrome://extensions/shortcuts.</p>
+<h2>Dacă ceva nu merge</h2>
+<ul>
+<li><b>Nu se întâmplă nimic pe pagină:</b> Chrome nu permite extensiilor să funcționeze pe paginile sale, în Magazinul web și în fișiere PDF.</li>
+<li><b>Nu se aude nimic:</b> multe sisteme Linux și unele browsere nu au voci. Alege în cititor <b>Voce online Google</b> sau permite-o când DuoLines te întreabă.</li>
+<li><b>Traducerea durează mult:</b> o linie în mișcare arată că DuoLines lucrează. Dacă un serviciu nu răspunde, se încearcă următorul. În <b>Jurnal</b> vezi care răspunde.</li>
+<li><b>Ai schimbat setările:</b> paginile deschise se schimbă imediat. Dacă DuoLines nu poate lucra pe o pagină, îți propune să o reîncarci.</li>
+<li><b>Lipsește o parte din text:</b> alege <b>Toată pagina</b> în loc de <b>Textul principal</b>.</li>
+<li><b>Pagina arată ciudat:</b> apasă <b>Arată pagina originală</b> și alege <b>Sub paragrafe</b>.</li>
+<li><b>Limita s-a epuizat:</b> continuă mâine sau alege alt serviciu.</li>
+<li><b>Cheia personală nu merge:</b> verifică dacă accesul este setat la <b>Anyone</b> și cheia se termină cu /exec.</li>
+</ul>
+</section>
+<section id="es" lang="es" hidden>
+<h1>DuoLines: Ayuda</h1>
+<h2>Inicio rápido</h2>
+<ol>
+<li>Abre un artículo o cualquier otra página y pulsa el icono de DuoLines en la barra del navegador.</li>
+<li>Elige el idioma en <b>Al idioma</b>.</li>
+<li>Pulsa <b>Traducir esta página</b>. La traducción aparece bajo el texto original al desplazarte.</li>
+</ol>
+<p>Para tener el icono siempre a la vista, pulsa la pieza de puzle de la barra y fija DuoLines.</p>
+<h2>Traducir el texto seleccionado</h2>
+<p>Selecciona texto, haz clic derecho y elige <b>Traducir el texto seleccionado</b>. En el panel puedes cambiar entre frases, fragmentos y palabra por palabra, escuchar, copiar ambos idiomas a Word o Notion o abrir el texto en el lector. Haz clic en una palabra para traducirla y guardarla.</p>
+<p>Para ver un icono junto a cualquier texto seleccionado, activa <b>Icono junto al texto seleccionado</b> en la ventana de DuoLines.</p>
+<h2>Leer libros y artículos</h2>
+<p>El lector abre archivos EPUB, TXT, HTML y Markdown, texto pegado y páginas web (<b>Abrir en el lector</b>). Pulsa <b>Traducir mientras leo</b> o <b>Traducir todo el texto</b>.</p>
+<ul>
+<li><b>Líneas:</b> la traducción va bajo cada frase.</li>
+<li><b>Columnas:</b> el original a la izquierda y la traducción a la derecha.</li>
+<li><b>Palabras:</b> cada palabra tiene su significado debajo.</li>
+<li>Cada una de las dos líneas tiene su altavoz; un clic en la traducción también la lee. El lápiz junto a la traducción sirve para corregirla. <b>Guardar como</b> crea un libro bilingüe, una página para imprimir o una tabla.</li>
+<li><b>Subtítulos:</b> los archivos de subtítulos se abren como un texto normal. Se quitan los números y los tiempos, así que solo se traducen y se leen las frases.</li>
+</ul>
+<p>No se pueden abrir PDF ni libros con protección anticopia.</p>
+<h2>Aprender un idioma</h2>
+<p>Abre <b>Aprender</b> y elige el idioma que aprendes y el tuyo.</p>
+<ul>
+<li><b>Primeros pasos:</b> un curso listo de inglés, ruso, rumano, español, francés, alemán y chino. Para otros idiomas lo prepara tu servicio de traducción.</li>
+<li><b>¿Ya sabes algo?</b> <b>Comprobar mi nivel</b> hace hasta 16 preguntas y omite las lecciones que no necesitas. <b>Omitir</b>, junto a una lección, pasa solo esa.</li>
+<li><b>Tu texto como curso:</b> elige un libro o un artículo en <b>Curso</b>. Cada pasaje es una lección: palabras nuevas, ejercicios y después lo lees tú.</li>
+<li><b>Repaso:</b> la palabra vuelve justo antes de que la olvides. El número en el icono de DuoLines indica cuántas esperan.</li>
+<li><b>Práctica:</b> tarjetas, de oído, escritura, en voz alta, parejas contrarreloj, manos libres y palabras difíciles.</li>
+<li><b>Dictado:</b> DuoLines lee frases cortas de tus textos, tú las escribes y los errores se subrayan.</li>
+<li><b>Palabras de tus lecturas:</b> haz clic en una palabra y pulsa la estrella. Las palabras que aprendes aparecen subrayadas en el lector y en las páginas que traduces.</li>
+</ul>
+<p>En una lección los números eligen la respuesta, Intro continúa y la barra espaciadora repite el sonido. Todo se guarda solo en este navegador: antes de quitar la extensión, usa <b>Guardar una copia</b> en <b>Ajustes de aprendizaje</b>.</p>
+<h2>Qué servicio elegir</h2>
+<ul>
+<li><b>Integrado en Chrome:</b> el más privado, pero no se inicia en todos los equipos. Requiere Chrome 138 o posterior en ordenador.</li>
+<li><b>Clave API personal (Google, gratis):</b> todos los idiomas y tu propio límite diario. Ideal para textos largos e idiomas poco comunes.</li>
+<li><b>Gratis en línea:</b> no hay que configurar nada. Google Translate, los scripts de DuoLines y MyMemory se sustituyen si alguno no responde.</li>
+<li><b>Google Cloud, DeepL:</b> si ya tienes una clave.</li>
+</ul>
+<h2>Ver qué hace DuoLines</h2>
+<p>La línea inferior de las páginas de DuoLines muestra la última solicitud: qué servicio tradujo o leyó el texto, cuánto se envió y cuánto tardó. <b>Registro</b> abre la lista completa y <b>Comprobar todos los servicios</b>. No se anotan los textos, las direcciones ni las claves, y el registro se borra al cerrar el navegador.</p>
+<h2>Cómo crear una clave API personal</h2>
+<ol>
+<li>Abre script.google.com y pulsa New project (Nuevo proyecto).</li>
+<li>Borra todo en el editor, pega este código y guarda (Ctrl+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Pulsa Deploy, New deployment y elige el tipo Web app.</li>
+<li>Pon Execute as: Me y Who has access: Anyone. Pulsa Deploy y autoriza el acceso.</li>
+<li>Copia la URL de Web app que termina en /exec. Es tu clave personal, pégala aquí.</li>
+</ol>
+<p>Google puede avisar de que la app no está verificada. Es tu propio código: pulsa Avanzado y continúa. No compartas la clave: quien la tenga puede gastar tu límite.</p>
+<h2>Teclado</h2>
+<p>Alt+T traduce la página o recupera el original, Alt+S traduce el texto seleccionado. Puedes cambiar las teclas en chrome://extensions/shortcuts.</p>
+<h2>Si algo falla</h2>
+<ul>
+<li><b>No pasa nada en la página:</b> Chrome no permite extensiones en sus propias páginas, en la Web Store ni en archivos PDF.</li>
+<li><b>No hay sonido:</b> muchos sistemas Linux y algunos navegadores no tienen voces. Elige <b>Voz en línea de Google</b> en el lector o permítela cuando DuoLines pregunte.</li>
+<li><b>La traducción tarda:</b> una línea en movimiento indica que DuoLines está trabajando. Si un servicio no responde, se prueba el siguiente. En <b>Registro</b> se ve cuál responde.</li>
+<li><b>Has cambiado los ajustes:</b> las páginas abiertas cambian enseguida. Si DuoLines no puede trabajar en una página, propone recargarla.</li>
+<li><b>Falta texto:</b> elige <b>Toda la página</b> en lugar de <b>Texto principal</b>.</li>
+<li><b>La página se ve mal:</b> pulsa <b>Mostrar la página original</b> y elige <b>Bajo los párrafos</b>.</li>
+<li><b>Límite agotado:</b> continúa mañana o elige otro servicio.</li>
+<li><b>La clave personal falla:</b> comprueba que el acceso sea <b>Anyone</b> y que termine en /exec.</li>
+</ul>
+</section>
+<section id="fr" lang="fr" hidden>
+<h1>DuoLines: Aide</h1>
+<h2>Démarrage rapide</h2>
+<ol>
+<li>Ouvrez un article ou toute autre page et cliquez sur l’icône DuoLines dans la barre du navigateur.</li>
+<li>Choisissez la langue dans <b>Vers</b>.</li>
+<li>Cliquez sur <b>Traduire cette page</b>. La traduction apparaît sous le texte original au fil du défilement.</li>
+</ol>
+<p>Pour garder l’icône visible, cliquez sur la pièce de puzzle de la barre et épinglez DuoLines.</p>
+<h2>Traduire le texte sélectionné</h2>
+<p>Sélectionnez du texte, faites un clic droit et choisissez <b>Traduire le texte sélectionné</b>. Dans le panneau, passez des phrases aux fragments ou au mot à mot, écoutez, copiez les deux langues dans Word ou Notion, ou ouvrez le texte dans le lecteur. Cliquez sur un mot pour le traduire et l’enregistrer.</p>
+<p>Pour voir une icône près de tout texte sélectionné, activez <b>Icône près du texte sélectionné</b> dans la fenêtre DuoLines.</p>
+<h2>Lire des livres et des articles</h2>
+<p>Le lecteur ouvre les fichiers EPUB, TXT, HTML et Markdown, un texte collé et les pages web (<b>Ouvrir dans le lecteur</b>). Cliquez sur <b>Traduire au fil de la lecture</b> ou <b>Traduire tout le texte</b>.</p>
+<ul>
+<li><b>Lignes :</b> la traduction est sous chaque phrase.</li>
+<li><b>Colonnes :</b> l’original à gauche, la traduction à droite.</li>
+<li><b>Mots :</b> chaque mot a son sens en dessous.</li>
+<li>Chacune des deux lignes a son haut-parleur ; un clic sur la traduction la lit aussi. Le crayon à côté de la traduction sert à la corriger. <b>Enregistrer sous</b> crée un livre bilingue, une page à imprimer ou un tableau.</li>
+<li><b>Sous-titres :</b> les fichiers de sous-titres s’ouvrent comme un texte ordinaire. Les numéros et les temps sont retirés : seules les phrases sont traduites et lues.</li>
+</ul>
+<p>Les PDF et les livres protégés ne peuvent pas être ouverts.</p>
+<h2>Apprendre une langue</h2>
+<p>Ouvrez <b>Apprendre</b> et choisissez la langue à apprendre et la vôtre.</p>
+<ul>
+<li><b>Premiers pas :</b> un cours prêt pour l’anglais, le russe, le roumain, l’espagnol, le français, l’allemand et le chinois. Pour les autres langues, votre service de traduction le prépare.</li>
+<li><b>Vous avez déjà des bases ?</b> <b>Tester mon niveau</b> pose jusqu’à 16 questions et passe les leçons inutiles. <b>Passer</b>, à côté d’une leçon, n’en saute qu’une.</li>
+<li><b>Votre texte comme cours :</b> choisissez un livre ou un article sous <b>Cours</b>. Chaque passage devient une leçon : mots nouveaux, exercices, puis vous le lisez vous-même.</li>
+<li><b>Révision :</b> un mot revient juste avant que vous ne l’oubliiez. Le nombre sur l’icône DuoLines indique combien de mots attendent.</li>
+<li><b>Entraînement :</b> cartes, à l’oreille, écriture, à voix haute, paires contre la montre, mains libres et mots difficiles.</li>
+<li><b>Dictée :</b> DuoLines lit de courtes phrases de vos textes, vous les écrivez et les fautes sont soulignées.</li>
+<li><b>Mots de vos lectures :</b> cliquez sur un mot, puis sur l’étoile. Les mots que vous apprenez sont soulignés dans le lecteur et sur les pages que vous traduisez.</li>
+</ul>
+<p>Pendant une leçon, les chiffres choisissent la réponse, Entrée continue et Espace répète le son. Tout reste dans ce navigateur : avant de retirer l’extension, utilisez <b>Enregistrer une copie</b> dans <b>Réglages d’apprentissage</b>.</p>
+<h2>Quel service choisir</h2>
+<ul>
+<li><b>Intégré à Chrome :</b> le plus privé, mais ne démarre pas sur tous les ordinateurs. Nécessite Chrome 138 ou plus récent sur ordinateur.</li>
+<li><b>Clé API personnelle (Google, gratuite) :</b> toutes les langues et votre propre limite quotidienne. Idéale pour les longs textes et les langues rares.</li>
+<li><b>Gratuit en ligne :</b> rien à régler. Google Translate, les scripts DuoLines et MyMemory se remplacent si l’un ne répond pas.</li>
+<li><b>Google Cloud, DeepL :</b> si vous y avez déjà une clé.</li>
+</ul>
+<h2>Voir ce que fait DuoLines</h2>
+<p>La ligne en bas des pages DuoLines montre la dernière requête : quel service a traduit ou lu le texte, combien a été envoyé et en combien de temps. <b>Journal</b> ouvre la liste complète et <b>Vérifier tous les services</b>. Les textes, les adresses des pages et les clés ne sont pas notés, et le journal s’efface à la fermeture du navigateur.</p>
+<h2>Créer une clé API personnelle</h2>
+<ol>
+<li>Ouvrez script.google.com et cliquez sur New project (Nouveau projet).</li>
+<li>Effacez tout dans l’éditeur, collez ce code et enregistrez (Ctrl+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Cliquez sur Deploy, New deployment, puis choisissez le type Web app.</li>
+<li>Réglez Execute as: Me et Who has access: Anyone. Cliquez sur Deploy et autorisez l’accès.</li>
+<li>Copiez l’URL Web app qui se termine par /exec. C’est votre clé personnelle, collez-la ici.</li>
+</ol>
+<p>Google peut indiquer que l’application n’est pas validée. C’est votre propre code : cliquez sur Paramètres avancés et continuez. Ne partagez pas la clé, elle donne accès à votre limite.</p>
+<h2>Clavier</h2>
+<p>Alt+T traduit la page ou rétablit l’original, Alt+S traduit le texte sélectionné. Modifiez ces touches dans chrome://extensions/shortcuts.</p>
+<h2>En cas de problème</h2>
+<ul>
+<li><b>Rien ne se passe sur la page :</b> Chrome n’autorise pas les extensions sur ses propres pages, dans le Web Store ni dans les PDF.</li>
+<li><b>Pas de son :</b> beaucoup de systèmes Linux et certains navigateurs n’ont pas de voix. Choisissez <b>Voix en ligne Google</b> dans le lecteur ou acceptez-la quand DuoLines le propose.</li>
+<li><b>La traduction est longue :</b> une ligne animée montre que DuoLines travaille. Si un service ne répond pas, le suivant est essayé. Le <b>Journal</b> indique lequel répond.</li>
+<li><b>Vous avez changé les réglages :</b> les pages ouvertes suivent aussitôt. Si DuoLines ne peut pas agir sur une page, il propose de la recharger.</li>
+<li><b>Il manque du texte :</b> choisissez <b>Toute la page</b> au lieu de <b>Texte principal</b>.</li>
+<li><b>La page s’affiche mal :</b> cliquez sur <b>Afficher la page d’origine</b> et choisissez <b>Sous les paragraphes</b>.</li>
+<li><b>Limite atteinte :</b> continuez demain ou choisissez un autre service.</li>
+<li><b>La clé personnelle échoue :</b> vérifiez que l’accès est sur <b>Anyone</b> et que la clé finit par /exec.</li>
+</ul>
+</section>
+<section id="de" lang="de" hidden>
+<h1>DuoLines: Hilfe</h1>
+<h2>Schnellstart</h2>
+<ol>
+<li>Einen Artikel oder eine andere Seite öffnen und auf das DuoLines-Symbol in der Browserleiste klicken.</li>
+<li>Sprache im Feld <b>Nach</b> wählen.</li>
+<li>Auf <b>Diese Seite übersetzen</b> klicken. Die Übersetzung erscheint beim Scrollen unter dem Original.</li>
+</ol>
+<p>Damit das Symbol sichtbar bleibt, auf das Puzzleteil in der Leiste klicken und DuoLines anheften.</p>
+<h2>Markierten Text übersetzen</h2>
+<p>Text markieren, rechts klicken und <b>Markierten Text übersetzen</b> wählen. Im Fenster zwischen Sätzen, Wortgruppen und Wort für Wort wechseln, anhören, beide Sprachen nach Word oder Notion kopieren oder den Text im Reader öffnen. Ein Klick auf ein Wort übersetzt und speichert es.</p>
+<p>Für ein Symbol neben jedem markierten Text <b>Symbol neben markiertem Text</b> im DuoLines-Fenster einschalten.</p>
+<h2>Bücher und Artikel lesen</h2>
+<p>Der Reader öffnet EPUB-, TXT-, HTML- und Markdown-Dateien, eingefügten Text und Webseiten (<b>Im Reader öffnen</b>). Auf <b>Beim Lesen übersetzen</b> oder <b>Ganzen Text übersetzen</b> klicken.</p>
+<ul>
+<li><b>Zeilen:</b> Die Übersetzung steht unter jedem Satz.</li>
+<li><b>Spalten:</b> links das Original, rechts die Übersetzung.</li>
+<li><b>Wörter:</b> Unter jedem Wort steht seine Bedeutung.</li>
+<li>Jede der beiden Zeilen hat einen eigenen Lautsprecher; ein Klick auf die Übersetzung liest sie ebenfalls vor. Der Stift neben der Übersetzung korrigiert sie. <b>Speichern als</b> erstellt ein zweisprachiges E-Book, eine Druckseite oder eine Tabelle.</li>
+<li><b>Untertitel:</b> Untertiteldateien öffnen sich als normaler Text. Nummern und Zeiten werden entfernt, übersetzt und vorgelesen werden nur die Sätze.</li>
+</ul>
+<p>PDF und kopiergeschützte Bücher lassen sich nicht öffnen.</p>
+<h2>Eine Sprache lernen</h2>
+<p><b>Lernen</b> öffnen und die zu lernende und die eigene Sprache wählen.</p>
+<ul>
+<li><b>Erste Schritte:</b> ein fertiger Kurs für Englisch, Russisch, Rumänisch, Spanisch, Französisch, Deutsch und Chinesisch. Für andere Sprachen bereitet ihn Ihr Übersetzungsdienst vor.</li>
+<li><b>Schon Vorkenntnisse?</b> <b>Niveau testen</b> stellt bis zu 16 Fragen und überspringt unnötige Lektionen. <b>Überspringen</b> neben einer Lektion lässt nur diese aus.</li>
+<li><b>Eigener Text als Kurs:</b> unter <b>Kurs</b> ein Buch oder einen Artikel wählen. Jeder Abschnitt wird zur Lektion: neue Wörter, Übungen, dann lesen Sie ihn selbst.</li>
+<li><b>Wiederholen:</b> Ein Wort kommt wieder, kurz bevor Sie es vergessen würden. Die Zahl auf dem DuoLines-Symbol zeigt, wie viele warten.</li>
+<li><b>Üben:</b> Karten, nach Gehör, Schreiben, laut sprechen, Paare auf Zeit, freihändig und schwierige Wörter.</li>
+<li><b>Diktat:</b> DuoLines liest kurze Sätze aus Ihren Texten vor, Sie schreiben sie auf, Fehler werden unterstrichen.</li>
+<li><b>Wörter aus der Lektüre:</b> ein Wort anklicken und den Stern drücken. Wörter, die Sie lernen, sind im Reader und auf übersetzten Seiten unterstrichen.</li>
+</ul>
+<p>In der Lektion wählen Zifferntasten die Antwort, Enter geht weiter, die Leertaste wiederholt den Ton. Alles bleibt nur in diesem Browser: vor dem Entfernen der Erweiterung in den <b>Lerneinstellungen</b> eine <b>Kopie sichern</b>.</p>
+<h2>Welcher Dienst passt</h2>
+<ul>
+<li><b>In Chrome integriert:</b> am privatesten, startet aber nicht auf jedem Rechner. Nötig ist Chrome 138 oder neuer am Desktop.</li>
+<li><b>Persönlicher API-Schlüssel (Google, kostenlos):</b> alle Sprachen und eigenes Tageslimit. Am besten für lange Texte und seltene Sprachen.</li>
+<li><b>Kostenlos online:</b> keine Einrichtung. Google Translate, die DuoLines-Skripte und MyMemory ersetzen einander, wenn einer nicht antwortet.</li>
+<li><b>Google Cloud, DeepL:</b> wenn Sie dort schon einen Schlüssel haben.</li>
+</ul>
+<h2>Sehen, was DuoLines tut</h2>
+<p>Die Zeile unten auf den DuoLines-Seiten zeigt die letzte Anfrage: welcher Dienst übersetzt oder vorgelesen hat, wie viel gesendet wurde und wie lange es dauerte. <b>Protokoll</b> öffnet die ganze Liste und <b>Alle Dienste prüfen</b>. Texte, Seitenadressen und Schlüssel werden nicht notiert, und das Protokoll wird beim Schließen des Browsers gelöscht.</p>
+<h2>Persönlichen API-Schlüssel erstellen</h2>
+<ol>
+<li>Öffnen Sie script.google.com und klicken Sie auf New project (Neues Projekt).</li>
+<li>Alles im Editor löschen, diesen Code einfügen und speichern (Strg+S).<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>Klicken Sie auf Deploy, New deployment und wählen Sie den Typ Web app.</li>
+<li>Execute as: Me, Who has access: Anyone einstellen. Auf Deploy klicken und Zugriff erlauben.</li>
+<li>Die Web-app-URL mit /exec am Ende kopieren. Das ist Ihr persönlicher Schlüssel, hier einfügen.</li>
+</ol>
+<p>Google meldet eventuell eine nicht überprüfte App. Es ist Ihr eigener Code: auf Erweitert klicken und fortfahren. Den Schlüssel nicht weitergeben, sonst kann jeder Ihr Limit verbrauchen.</p>
+<h2>Tastatur</h2>
+<p>Alt+T übersetzt die Seite oder stellt das Original wieder her, Alt+S übersetzt den markierten Text. Ändern lässt sich das unter chrome://extensions/shortcuts.</p>
+<h2>Wenn etwas nicht klappt</h2>
+<ul>
+<li><b>Auf der Seite passiert nichts:</b> Chrome erlaubt Erweiterungen weder auf eigenen Seiten noch im Web Store oder in PDF-Dateien.</li>
+<li><b>Kein Ton:</b> Viele Linux-Systeme und manche Browser haben keine Stimmen. Im Reader <b>Google-Onlinestimme</b> wählen oder sie erlauben, wenn DuoLines fragt.</li>
+<li><b>Die Übersetzung dauert lange:</b> Eine laufende Linie zeigt, dass DuoLines arbeitet. Antwortet ein Dienst nicht, wird der nächste versucht. Welcher antwortet, steht im <b>Protokoll</b>.</li>
+<li><b>Einstellungen geändert:</b> Offene Seiten folgen sofort. Kann DuoLines auf einer Seite nicht arbeiten, bietet es an, sie neu zu laden.</li>
+<li><b>Text fehlt:</b> <b>Ganze Seite</b> statt <b>Haupttext</b> wählen.</li>
+<li><b>Die Seite sieht kaputt aus:</b> auf <b>Originalseite zeigen</b> klicken und <b>Unter Absätze</b> wählen.</li>
+<li><b>Limit erreicht:</b> morgen fortsetzen oder anderen Dienst wählen.</li>
+<li><b>Persönlicher Schlüssel geht nicht:</b> Zugriff muss auf <b>Anyone</b> stehen, der Schlüssel endet mit /exec.</li>
+</ul>
+</section>
+<section id="zh" lang="zh" hidden>
+<h1>DuoLines: 帮助</h1>
+<h2>快速开始</h2>
+<ol>
+<li>打开一篇文章或任意网页，点击浏览器工具栏中的 DuoLines 图标。</li>
+<li>在<b>目标语言</b>中选择语言。</li>
+<li>点击<b>翻译此页面</b>。滚动时译文会显示在原文下方。</li>
+</ol>
+<p>要让图标始终可见，请点击工具栏中的拼图图标并固定 DuoLines。</p>
+<h2>翻译所选文本</h2>
+<p>选中文本，点击右键并选择<b>翻译所选文本</b>。在面板中可切换按句子、按短语或逐词翻译，可以朗读、将双语内容复制到 Word 或 Notion，或在阅读器中打开。点击单词即可翻译并保存。</p>
+<p>如需在选中文本旁显示图标，请在 DuoLines 窗口中开启<b>选中文本旁显示图标</b>。</p>
+<h2>阅读书籍和文章</h2>
+<p>阅读器可打开 EPUB、TXT、HTML 和 Markdown 文件、粘贴的文本以及网页（<b>在阅读器中打开</b>）。点击<b>边读边译</b>或<b>翻译全文</b>。</p>
+<ul>
+<li><b>逐行：</b>译文位于每个句子下方。</li>
+<li><b>双栏：</b>左侧原文，右侧译文。</li>
+<li><b>逐词：</b>每个单词下方显示含义。</li>
+<li>两行各有自己的朗读按钮，点击译文也会朗读。点击译文旁的铅笔即可修改。<b>另存为</b>可生成双语电子书、打印页面或表格。</li>
+<li><b>字幕：</b>字幕文件会作为普通文本打开。编号和时间会被去除，只翻译和朗读句子。</li>
+</ul>
+<p>无法打开 PDF 和受版权保护的书籍。</p>
+<h2>学习语言</h2>
+<p>打开<b>学习</b>，选择要学的语言和您会说的语言。</p>
+<ul>
+<li><b>入门课程：</b>现成课程，支持英语、俄语、罗马尼亚语、西班牙语、法语、德语和中文。其他语言由您的翻译服务准备。</li>
+<li><b>已有基础？</b> 点击<b>测试水平</b>，最多回答 16 个问题，即可跳过不需要的课程。课程旁的<b>跳过</b>只跳过这一课。</li>
+<li><b>用自己的文本作课程：</b>在<b>课程</b>中选择书籍或文章。每一段都是一课：新单词、练习，然后自己阅读。</li>
+<li><b>复习：</b>单词会在您快要忘记之前再次出现。DuoLines 图标上的数字表示待复习的单词数。</li>
+<li><b>练习：</b>卡片、听力、书写、朗读、限时配对、免提和难词。</li>
+<li><b>听写：</b>DuoLines 朗读您文本中的短句，您写下来，错误处会标下划线。</li>
+<li><b>阅读中的单词：</b>点击单词，再点击星标。正在学习的单词会在阅读器和您翻译的网页中加下划线。</li>
+</ul>
+<p>上课时，数字键选择答案，Enter 继续，空格键重复发音。所有内容仅保存在此浏览器中：移除扩展前，请在<b>学习设置</b>中<b>保存副本</b>。</p>
+<h2>选择哪种翻译服务</h2>
+<ul>
+<li><b>Chrome 内置：</b>最私密，但并非每台电脑都能启动，需要桌面版 Chrome 138 或更高版本。</li>
+<li><b>个人 API 密钥（Google，免费）：</b>支持全部语言，独立的每日额度，适合长文本和小语种。</li>
+<li><b>免费在线：</b>无需设置。Google 翻译、DuoLines 脚本和 MyMemory 会在其中一个无响应时互相替代。</li>
+<li><b>Google Cloud、DeepL：</b>适合已有密钥的用户。</li>
+</ul>
+<h2>查看 DuoLines 做了什么</h2>
+<p>DuoLines 页面底部的一行显示最近的请求：由哪个服务翻译或朗读、发送了多少、用时多久。<b>日志</b>可打开完整列表，并可<b>检查所有服务</b>。不记录文本、网页地址和密钥，关闭浏览器后日志即清除。</p>
+<h2>如何创建个人 API 密钥</h2>
+<ol>
+<li>打开 script.google.com，点击 New project（新建项目）。</li>
+<li>清空编辑器，粘贴此代码并保存（Ctrl+S）。<pre>function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (!data.q) return reply({status: 'error', message: 'No text'});
+    var text = LanguageApp.translate(data.q, data.source || '', data.target || 'en', {contentType: 'text'});
+    return reply({status: 'success', translatedText: text});
+  } catch (err) {
+    return reply({status: 'error', message: String(err)});
+  }
+}
+
+function doGet() {
+  return reply({status: 'ready', message: 'Ready to work. Use POST.'});
+}
+
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre></li>
+<li>点击 Deploy → New deployment，类型选择 Web app。</li>
+<li>设置 Execute as: Me，Who has access: Anyone，点击 Deploy 并授权。</li>
+<li>复制以 /exec 结尾的 Web app URL，这就是您的个人密钥，粘贴到这里.</li>
+</ol>
+<p>Google 可能提示应用未经验证。这是您自己的代码，点击“高级”继续即可。请勿分享密钥，否则他人可消耗您的额度。</p>
+<h2>键盘</h2>
+<p>Alt+T 翻译页面或恢复原文，Alt+S 翻译所选文本。可在 chrome://extensions/shortcuts 更改快捷键。</p>
+<h2>遇到问题时</h2>
+<ul>
+<li><b>页面没有反应：</b>Chrome 不允许扩展在其自身页面、应用商店和 PDF 文件中运行。</li>
+<li><b>没有声音：</b>许多 Linux 系统和部分浏览器没有语音。请在阅读器中选择 <b>Google 在线语音</b>，或在 DuoLines 询问时允许使用。</li>
+<li><b>翻译时间较长：</b>移动的线条表示 DuoLines 正在工作。某个服务无响应时会尝试下一个。在<b>日志</b>中可以看到哪个服务有响应。</li>
+<li><b>更改了设置：</b>已打开的网页会立即更新。如果 DuoLines 无法在某个页面上工作，会提示重新加载。</li>
+<li><b>部分文本未翻译：</b>请选择<b>整个页面</b>而不是<b>正文</b>。</li>
+<li><b>页面显示异常：</b>点击<b>显示原网页</b>并选择<b>段落下方</b>。</li>
+<li><b>额度用完：</b>明天继续或选择其他服务。</li>
+<li><b>个人密钥无效：</b>请确认访问权限为 <b>Anyone</b>，且密钥以 /exec 结尾。</li>
+</ul>
+</section>
+<script>
+const all = [...document.querySelectorAll('section')];
+const show = () => {
+  const want = [location.hash.slice(1), ...navigator.languages.map(l => l.split('-')[0]), 'en'];
+  const id = want.find(l => all.some(s => s.id === l));
+  all.forEach(s => { s.hidden = s.id !== id; });
+  document.documentElement.lang = id;
+};
+addEventListener('hashchange', show);
+show();
+</script></body></html>
